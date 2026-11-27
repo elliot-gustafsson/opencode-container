@@ -1,5 +1,9 @@
 {
-    "tabs": {
-        "mode": "off"
-    }
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "tabs": {
+    "mode": "off"
+  },
+  "session": {
+    "sidebar": "hide"
+  }
 }
