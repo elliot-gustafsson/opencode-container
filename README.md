@@ -32,4 +32,21 @@ opencode
 
 # Run opencode with read-write access to the current directory
 opencode -rw [args...]
+
+# Run Claude Code inside the container (e.g. to sign in for OpenCode's Claude Agent)
+opencode claude auth login
 ```
+
+### Using Claude models via Claude Agent
+
+1. Sign in to Claude Code (credentials persist in `state/claude/`):
+   ```bash
+   opencode claude auth login
+   ```
+   Open the printed URL in your browser and paste the code back into the terminal.
+2. Connect **Claude Agent** in OpenCode:
+   ```bash
+   opencode auth login claude-agent
+   ```
+   *(Or start `opencode` and run `/connect` -> **Claude Agent**.)*
+3. Start `opencode` and select a Claude model with `/models`.

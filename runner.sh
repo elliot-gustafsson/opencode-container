@@ -4,6 +4,7 @@ WORKSPACE_MODE="ro"
 ARGS=()
 
 ALLOW_INTERNAL_IPS="0"
+RUN_CLAUDE="0"
 for arg in "$@"; do
   if [ "$arg" = "-rw" ]; then
     WORKSPACE_MODE="rw"
@@ -11,6 +12,9 @@ for arg in "$@"; do
   elif [ "$arg" = "-lan" ]; then
     ALLOW_INTERNAL_IPS="1"
     echo "starting opencode with internal network access"
+  elif [ "$RUN_CLAUDE" = "0" ] && [ ${#ARGS[@]} -eq 0 ] && [ "$arg" = "claude" ]; then
+    RUN_CLAUDE="1"
+    echo "running claude"
   else
     ARGS+=("$arg")
   fi
@@ -92,8 +96,12 @@ exec podman run -it --rm \
   --sysctl net.ipv6.conf.default.disable_ipv6=1 \
   -e XDG_STATE_HOME=/home/opencode-user/.local/share/opencode/xdg_state \
   -e XDG_CACHE_HOME=/tmp/cache \
+  -e CLAUDE_CONFIG_DIR=/home/opencode-user/.local/share/opencode/claude \
+  -e DISABLE_AUTOUPDATER=1 \
   -e ALLOW_INTERNAL_IPS="$ALLOW_INTERNAL_IPS" \
+  -e RUN_CLAUDE="$RUN_CLAUDE" \
   -e OPENCODE_DISABLE_AUTOUPDATE=1 \
+  -e OPENCODE_CLAUDE_PATH=/opt/claude/bin/claude \
   -e OPENCODE_CONFIG_CONTENT='{"instructions": ["/tmp/RULES.md"]}' \
   -v "${SCRIPT_DIR}/state:/home/opencode-user/.local/share/opencode:Z,U" \
   -v "${SCRIPT_DIR}/opencode.jsonc:/home/opencode-user/.config/opencode/opencode.jsonc:ro,z" \

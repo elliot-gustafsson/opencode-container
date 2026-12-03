@@ -68,6 +68,20 @@ ENV GOMODCACHE="/tmp/go/modcache"
 
 ENV PATH="/usr/local/go/bin:${PATH}"
 
+############# claude-code #############
+
+# Releases: https://downloads.claude.ai/claude-code-releases/latest
+ARG CLAUDE_VERSION=2.1.335
+RUN mkdir -p /opt/claude/bin && \
+    wget -O /opt/claude/bin/claude "https://downloads.claude.ai/claude-code-releases/${CLAUDE_VERSION}/linux-x64/claude" && \
+    manifest=$(wget -qO- "https://downloads.claude.ai/claude-code-releases/${CLAUDE_VERSION}/manifest.json") && \
+    checksum=$(echo "$manifest" | tr -d '\n\r\t ' | sed -n 's/.*"linux-x64":{[^}]*"checksum":"\([a-f0-9]\{64\}\)".*/\1/p') && \
+    test -n "$checksum" && \
+    echo "${checksum}  /opt/claude/bin/claude" | sha256sum -c - && \
+    chmod 755 /opt/claude/bin/claude
+
+ENV PATH="/opt/claude/bin:${PATH}"
+
 ############# opencode #############
 
 # Releases: https://github.com/anomalyco/opencode/tags
