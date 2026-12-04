@@ -10,6 +10,7 @@ RUN microdnf update -y && \
     gzip \
     unzip \
     which \
+    jq \
     vim-minimal \
     iproute \
     util-linux \

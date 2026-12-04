@@ -5,8 +5,7 @@
   },
   "session": {
     "sidebar": "hide",
-    "grouping": "none",
-    "thinking": "show"
+    "grouping": "none"
   },
   "keybinds": {
     "app.exit": "none"
