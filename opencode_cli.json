@@ -4,6 +4,11 @@
     "mode": "off"
   },
   "session": {
-    "sidebar": "hide"
+    "sidebar": "hide",
+    "grouping": "none",
+    "thinking": "show"
+  },
+  "keybinds": {
+    "app.exit": "none"
   }
 }
